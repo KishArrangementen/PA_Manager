@@ -6392,5 +6392,424 @@ if('serviceWorker' in navigator){
   new MutationObserver(kijk).observe(document.body, { childList: true });
 })();
 </script>
+
+<!-- ===== PA Manager: live gekoppeld aan KISH en in de stijl van KISH (03-12-2026) =====
+     1. Live: draait de PA Manager binnen KISH (of naast een open KISH), dan neemt hij de plattegrond
+        van KISH over en zet hij tafels dicht die daar al bezet zijn. Zo komen er geen dubbele tafels.
+        Zonder KISH werkt alles zoals voorheen.
+     2. Stijl: zelfde uiterlijk als KISH. De oude stijlregels staan er nog, ze worden overschreven.
+     De bestaande functies zijn niet herschreven, er wordt alleen op ingehaakt.
+     Terugdraaien: dit hele blok verwijderen. -->
+<style id="kvKishStijl">
+/* Live met KISH: statuslabel in de kop */
+#kvLive{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px;font:600 12px/1 inherit;color:#C9CED8;background:#15161B;border-radius:3px;white-space:nowrap}
+#kvLive[hidden]{display:none}
+#kvLive i{width:8px;height:8px;background:#10B981;border-radius:50%;animation:kvLivePuls 2.4s ease-in-out infinite}
+#kvLive b{color:#0B0C0F;background:#EAB308;padding:3px 7px;border-radius:3px;font-weight:700}
+@keyframes kvLivePuls{0%,100%{opacity:1}50%{opacity:.35}}
+@media (max-width:640px){#kvLive span{display:none}}
+/* Meldingsbalk onder de kop */
+#kvLiveBalk{position:fixed;top:var(--kvKop,60px);left:var(--kvRail,0px);right:0;z-index:54;display:flex;align-items:center;gap:12px;padding:10px 16px;font-size:13.5px;line-height:1.4;color:#E8EDF5;background:#15161B;border-bottom:1px solid #2A2E37;border-left:3px solid #2563EB;animation:kvLbIn .2s cubic-bezier(.2,.7,.2,1) both}
+#kvLiveBalk[hidden]{display:none}
+#kvLiveBalk.kvLbFout{border-left-color:#E11D48;background:#221217}
+#kvLiveBalk.kvLbGoed{border-left-color:#047857}
+#kvLiveBalk .kvLbTekst{flex:1;min-width:0}
+#kvLiveBalk button{flex:0 0 auto;height:34px;min-height:0;padding:0 14px;border:0;border-radius:3px;background:#2563EB;color:#fff;font:700 13px/1 inherit;cursor:pointer;transition:filter .14s ease,transform .09s ease}
+#kvLiveBalk button:hover{filter:brightness(1.14)}
+#kvLiveBalk button:active{transform:scale(.96)}
+#kvLiveBalk .kvLbSluit{width:34px;padding:0;background:transparent;color:#8A909C;font-size:20px;font-weight:400}
+@keyframes kvLbIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Tafel die in KISH al bezet is */
+.mapTafel.kvKish,.mapTafel.kvKish.tg-blocked{background:#EAB308!important;border-color:#EAB308!important;color:#0B0C0F!important;opacity:1!important;cursor:not-allowed}
+.mapTafel.kvKish::after{display:none!important}
+.mapTafel.kvKish .mapNr{color:#0B0C0F!important}
+
+/* ===== Uiterlijk gelijk aan KISH ===== */
+:root{--bg:#0B0C0F;--panel:#15161B;--panel2:#1C1E25;--line:#2A2E37;--line2:#3A404C;--txt:#E8EDF5;--muted:#8A909C;--accent:#2563EB;--green:#047857;--red:#E11D48;--text3:#7E828E;--accent-hover:#3B76F0;--accent-glow:rgba(37,99,235,.22);--accent3:#93B4F8;--yellow:#EAB308;--brown:#8B5E3C;--pink:#F28B82;--blue:#93B4F8}
+html,body{background:#0B0C0F!important;background-image:none!important}
+body *,body *::before,body *::after{border-radius:3px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important}
+body *:not(.prop):not([class*="p-"]){background-image:none!important}
+.mapTafel.mapRond,.mapTafel.mapRond *,#kvLive i,.pgStip,.pgStippen *,.pgStippen i,.pgStippen span{border-radius:50%!important}
+/* kop */
+#topbar{background:#0B0C0F!important;border-bottom:1px solid #23252C!important;padding:10px 0!important}
+#navLogo .brandIcon{background:#2563EB!important;color:#fff!important}
+/* knoppen */
+button,.btn-primary,.loc-btn,.zaalTab,.mapTafel{transition:background-color .14s ease,border-color .14s ease,color .14s ease,filter .14s ease,transform .09s ease!important}
+.btn-primary,.pgVolgende,#pgVoet .pgVolgende{background:#2563EB!important;border:0!important;color:#fff!important;font-weight:700!important}
+.btn-primary:hover,.pgVolgende:hover{filter:brightness(1.14)!important;transform:none!important}
+.btn-primary:active,.pgVolgende:active,button:active{transform:scale(.97)!important}
+#pgVoet{background:#0B0C0F!important;border-top:1px solid #23252C!important}
+#pgVoet button:not(.pgVolgende){background:#1C1E25!important;border:0!important;color:#C9CED8!important}
+/* zijbalk met stappen */
+#pgRail,.pgRail{background:#0B0C0F!important;border-right:1px solid #23252C!important}
+#pgRail button,.pgRail button{background:transparent!important;border:0!important;color:#7E828E!important}
+#pgRail button svg,.pgRail button svg{color:#2563EB!important;stroke:#2563EB!important}
+#pgRail button.aan,#pgRail button.actief,#pgRail button[aria-current],.pgRail button.aan{background:rgba(37,99,235,.20)!important;color:#fff!important;border-left:3px solid #2563EB!important}
+#pgRail button.aan svg,#pgRail button.actief svg,#pgRail button[aria-current] svg{color:#fff!important;stroke:#fff!important}
+/* vlakken */
+.loc-btn{background:#15161B!important;border:1px solid #23252C!important;color:#C9CED8!important}
+.loc-btn.active{background:rgba(37,99,235,.16)!important;border-color:#2563EB!important;color:#fff!important}
+.zaalTab{background:#15161B!important;border:0!important;color:#8A909C!important}
+.zaalTab.aan{background:#2563EB!important;color:#fff!important}
+.zaalTab.aan *{color:#fff!important}
+.zaal,.zaalKop{background:#0B0C0F!important;border-color:#23252C!important}
+.zaalKnoppen button{background:#1C1E25!important;border:0!important;color:#C9CED8!important}
+.zaalMap{background:#0B0C0F!important}
+/* tafels op de plattegrond */
+.mapTafel{background:transparent!important;border:1px solid #3A404C!important;color:#A4AAB6!important}
+.mapTafel .mapNr{font-weight:600!important}
+.mapTafel:hover{border-color:#2563EB!important;background:rgba(37,99,235,.20)!important;color:#fff!important}
+.mapTafel.tg-blocked{background:rgba(225,29,72,.14)!important;border-color:#E11D48!important;color:#FF8FA6!important}
+/* invoer */
+input,select,textarea{background:#0B0C0F!important;border:1px solid #2A2E37!important;color:#E8EDF5!important;font-weight:600}
+input:focus,select:focus,textarea:focus{border-color:#2563EB!important;outline:0!important;box-shadow:0 0 0 3px rgba(37,99,235,.22)!important}
+.dropzone{background:#15161B!important;border:1px dashed #3A404C!important}
+.dropzone:hover,.dropzone.dragover{border-color:#2563EB!important;background:rgba(37,99,235,.10)!important}
+/* tellers zoals in KISH: getal met klein kopje, zonder vakje */
+#summaryStats>div>div{background:transparent!important;border:0!important;padding:4px 14px!important;min-width:70px!important;display:flex!important;flex-direction:column-reverse!important;align-items:center!important}
+.stat-value{font-family:inherit!important;font-size:22px!important;font-weight:700!important;letter-spacing:-.02em!important;color:#E8EDF5!important;line-height:1.1!important;margin-top:3px}
+.stat-label{font-size:11px!important;color:#7E828E!important;text-transform:uppercase!important;letter-spacing:.07em!important;font-weight:500!important;margin:0!important}
+/* reserveringen zoals de lijst in KISH */
+.resKaart{background:#15161B!important;border:0!important;margin:0 0 3px!important;padding:5px 5px 5px 14px!important;min-height:50px!important;transition:background-color .14s ease!important}
+.resKaart:hover{background:#1B1D24!important;transform:none!important}
+.resKaart::before,.resKaart::after{display:none!important}
+.resKaart .rPax{font-size:17px!important;font-weight:700!important;color:#E8EDF5!important}
+.resKaart .rPax small{font-size:12.5px!important;font-weight:500!important;color:#8A8F9C!important;margin-left:3px}
+.resKaart .rNaam{font-size:16.5px!important;font-weight:600!important;letter-spacing:-.01em!important;color:#E8EDF5!important}
+.resKaart .rDrank{color:#A9ADB8!important;font-size:13px!important}
+.resKaart .rTijd{color:#8A909C!important;font-weight:600!important}
+.resKaart .rTafel{background:#2563EB!important;border:0!important;color:#fff!important;min-width:86px!important;padding:6px 10px!important}
+.resKaart .rTafel b{color:#fff!important;font-size:16px!important;font-weight:700!important}
+.resKaart .rTafel small{color:rgba(255,255,255,.82)!important;font-size:10.5px!important;font-weight:600!important}
+.resKaart .rTafel:hover{filter:brightness(1.14)}
+/* labels: gevuld met zwarte tekst, in de kleuren van KISH */
+.label-badge{font-style:normal!important;font-weight:700!important;font-size:12px!important;padding:3px 9px!important;border:0!important;color:#0B0C0F!important;background:#8b92a5!important;letter-spacing:0!important;text-transform:none!important}
+.label-luxe{background:#EAB308!important}
+.label-normaal{background:#F28B82!important}
+.label-koffie,.label-koffie-arrangement{background:#8B5E3C!important}
+.label-kind{background:#7C3AED!important}
+.label-combi{background:#2ec08a!important}
+.label-na-borrel,.label-naborrel{background:#b8e022!important}
+.label-seta{background:#e5304d!important;color:#fff!important}
+/* stappen links en onderaan */
+#pgRail{background:#0B0C0F!important;border-right:1px solid #23252C!important}
+#pgRail .pgKnop{background:transparent!important;border:0!important;color:#7E828E!important}
+#pgRail .pgKnop svg{color:#2563EB!important;stroke:#2563EB!important}
+#pgRail .pgKnop.aan{background:rgba(37,99,235,.20)!important;color:#fff!important;border-left:3px solid #2563EB!important}
+#pgRail .pgKnop.aan svg{color:#fff!important;stroke:#fff!important}
+#pgRail .pgKnop:not(.vrij){opacity:.4}
+.pgStip{background:#2A2E37!important;border:0!important}
+.pgStip.gedaan{background:#5B7BC8!important}
+.pgStip.nu{background:#2563EB!important}
+.pgVorige{background:#1C1E25!important;border:0!important;color:#C9CED8!important}
+.pgLabel em{font-style:normal!important}
+/* vensters */
+#tafelSwapOverlay,#walkInOverlay{background:rgba(5,6,8,.62)!important}
+#tafelSwapOverlay>div,#walkInOverlay>div{background:#15161B!important;border:1px solid #2F343E!important}
+/* hapjeslijst en overige blokken */
+.instructions,.status,#hapjesContent>div,.hapjesBlok{background:#15161B!important;border-color:#23252C!important}
+table th{background:#15161B!important;color:#8A909C!important}
+/* laatste blauwe waas weg */
+.step.pagina,.step{background:#0B0C0F!important}
+.locKaart{background:#15161B!important;border:1px solid #23252C!important}
+#searchRes{background:#0B0C0F!important}
+/* hoofdknop naar KISH */
+.ctStuur{background:#2563EB!important;border:0!important;color:#fff!important;font-weight:700!important}
+.ctStuur *{color:#fff!important}
+.ctStuur .ctIco{background:rgba(255,255,255,.16)!important}
+.ctStuur:hover{filter:brightness(1.14)}
+.ctOpenKish{background:#1C1E25!important;border:0!important;color:#E8EDF5!important}
+.ctMelding{border-radius:3px!important}
+.ctMelding.fout{background:#221217!important;border-left:3px solid #E11D48!important;color:#FFB3C1!important}
+.ctMelding.goed{background:#0E1F1A!important;border-left:3px solid #047857!important;color:#9FE3CC!important}
+/* binnen KISH: terugknop in dezelfde stijl */
+.kvTerug{background:#1C1E25!important;border:0!important;border-radius:3px!important;color:#E8EDF5!important}
+.kvTerug:hover{filter:brightness(1.2)}
+@media (max-width:700px){#pgRail .pgKnop.aan{border-left:0!important;border-top:3px solid #2563EB!important}#kvLiveBalk{flex-wrap:wrap}}
+/* logo: de K van KISH, wit op een blauw vlak (het getekende logo is verborgen, niet verwijderd) */
+#navLogo .brandIcon{width:34px!important;height:34px!important;min-width:34px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:#2563EB!important;color:#fff!important;padding:0!important}
+#navLogo .brandIcon svg{display:none!important}
+#navLogo .brandIcon::before{content:'K';font:800 20px/1 Inter,-apple-system,sans-serif;color:#fff;letter-spacing:0}
+
+</style>
+<script id="kvKishLive">
+(function(){
+  'use strict';
+  if(typeof venueData === 'undefined' || typeof blockedTafels === 'undefined') return;
+
+  var K = null, brug = null, stopVolgen = null, gevolgdeDag = '', laatste = null;
+  var doorKish = {};        // zaal -> Map(tafelnummer -> naam van de gast in KISH)
+  var zelfDicht = {};       // zaal -> tafels die je zelf al dicht had gezet voordat KISH ze bezette
+  var BASIS = {};           // de zalen zoals de PA Manager ze zelf kent, om burenlijsten te herstellen
+  Object.keys(venueData).forEach(function(z){
+    doorKish[z] = new Map();
+    zelfDicht[z] = new Set();
+    BASIS[z] = { neighbors: JSON.parse(JSON.stringify(venueData[z].neighbors || {})), volgorde: (venueData[z].volgorde || []).slice() };
+  });
+
+  function tekst(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function min(t){ var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? (+m[1]) * 60 + (+m[2]) : NaN; }
+
+  function zoekBrug(){
+    var kandidaten = [];
+    try{ if(window._kishVenster) kandidaten.push(window._kishVenster); }catch(e){}
+    try{ if(window.parent && window.parent !== window) kandidaten.push(window.parent); }catch(e){}
+    try{ if(window.opener) kandidaten.push(window.opener); }catch(e){}
+    for(var i = 0; i < kandidaten.length; i++){
+      try{ if(kandidaten[i] && !kandidaten[i].closed && kandidaten[i].kvPamBrug){ K = kandidaten[i]; brug = K.kvPamBrug; return true; } }catch(e){}
+    }
+    K = null; brug = null; return false;
+  }
+
+  /* Dag van de lijst die nu open staat. Zonder datum in het bestand: vandaag, net als bij het versturen. */
+  function dag(){
+    try{
+      var d = String(window._selectedDate || '').split(' ')[0].split('-');
+      if(d.length === 3 && d[2].length === 4) return d[2] + '-' + ('0' + d[1]).slice(-2) + '-' + ('0' + d[0]).slice(-2);
+    }catch(e){}
+    try{ return brug.vandaag(); }catch(e){ return ''; }
+  }
+  function lijst(){ try{ return (typeof allReservations !== 'undefined' && Array.isArray(allReservations)) ? allReservations : []; }catch(e){ return []; } }
+
+  /* ---------- 1. De plattegrond van KISH overnemen ---------- */
+  function neemZalenOver(zalen){
+    var wijzigingen = [];
+    Object.keys(venueData).forEach(function(z){
+      var k = zalen && zalen[z]; if(!k || !k.tafels) return;
+      var nrs = Object.keys(k.tafels).filter(function(n){ return /^\d+$/.test(n); });
+      if(!nrs.length) return;                       // nooit een hele zaal leegmaken op een lege of kapotte stand
+      var eigen = venueData[z].tafels, erbij = [], eraf = [], anders = [];
+      Object.keys(eigen).forEach(function(n){ if(nrs.indexOf(String(n)) < 0){ delete eigen[n]; eraf.push(n); blockedTafels[z].delete(Number(n)); } });
+      nrs.forEach(function(n){
+        var cap = k.tafels[n];
+        if(eigen[n] === undefined){ eigen[n] = cap || 2; erbij.push(n); }
+        else if(cap && eigen[n] !== cap){ anders.push(n + ' (' + eigen[n] + ' naar ' + cap + ' stoelen)'); eigen[n] = cap; }
+      });
+      /* Buren: alleen paren waarvan beide tafels nog bestaan */
+      var b = {}; Object.keys(BASIS[z].neighbors).forEach(function(n){ if(eigen[n] !== undefined) b[n] = (BASIS[z].neighbors[n] || []).filter(function(x){ return eigen[x] !== undefined; }); });
+      venueData[z].neighbors = b;
+      if(BASIS[z].volgorde.length){
+        var v = BASIS[z].volgorde.filter(function(x){ return eigen[x] !== undefined; });
+        nrs.forEach(function(n){ if(v.indexOf(Number(n)) < 0) v.push(Number(n)); });
+        venueData[z].volgorde = v;
+      }
+      /* Plek op de plattegrond */
+      if(typeof DEFAULT_LAYOUT !== 'undefined' && k.layout){
+        DEFAULT_LAYOUT[z] = DEFAULT_LAYOUT[z] || {};
+        var verplaatst = 0;
+        nrs.forEach(function(n){ var q = k.layout[n]; if(!q) return; var o = DEFAULT_LAYOUT[z][n]; if(!o || Math.abs(o.x - q.x) > 0.05 || Math.abs(o.y - q.y) > 0.05){ DEFAULT_LAYOUT[z][n] = Object.assign({}, o || {}, { x: q.x, y: q.y }); if(o) verplaatst++; } });
+        eraf.forEach(function(n){ delete DEFAULT_LAYOUT[z][n]; });
+        if(verplaatst) wijzigingen.push(z + ': ' + verplaatst + (verplaatst === 1 ? ' tafel verplaatst' : ' tafels verplaatst'));
+      }
+      if(erbij.length) wijzigingen.push(z + ': tafel ' + erbij.join(', ') + ' erbij');
+      if(eraf.length) wijzigingen.push(z + ': tafel ' + eraf.join(', ') + ' weg');
+      if(anders.length) wijzigingen.push(z + ': tafel ' + anders.join(', '));
+    });
+    return wijzigingen;
+  }
+
+  /* ---------- 2. Wat in KISH al op een tafel zit ---------- */
+  function hoort(r, a){
+    if(!a) return false;
+    var o = (a.orders || []).map(String);
+    if(o.length && r.orders.length) return r.orders.some(function(x){ return o.indexOf(x) >= 0; });
+    return String(a.naam || '').trim().toLowerCase() === r.naam.trim().toLowerCase();
+  }
+  function verwerkBezetting(s){
+    var start = min((typeof pdfStartTime !== 'undefined' && pdfStartTime) || '');
+    var heeftTijd = isFinite(start);
+    var eind = start + 150;                              // show plus de naborrel
+    var nieuw = {}; Object.keys(venueData).forEach(function(z){ nieuw[z] = new Map(); });
+    var alle = lijst(), gepind = new Set();
+    (s.res || []).forEach(function(r){
+      if(!nieuw[r.loc] || !r.tafels.length) return;
+      var rs = min(r.tijd);
+      if(heeftTijd && isFinite(rs) && !(rs < eind && rs + r.duur > start)) return;   // ander tijdvak, zit niet in de weg
+      var a = r.bron === 'pa' ? alle.find(function(x){ return !gepind.has(x) && hoort(r, x); }) : null;
+      if(a){
+        /* Deze gast stond al in KISH. Hij houdt de tafel die hij daar heeft, ook als iemand hem verplaatst heeft. */
+        gepind.add(a);
+        var t = r.tafels.join('+');
+        if(!a.tafelPinned || a._kishPin){
+          if(a.tafelNr !== t || a.zaal !== r.loc || !a._kishPin){ a.tafelNr = t; a.zaal = r.loc; }
+          a.tafelPinned = true; a._kishPin = true;
+        }
+        return;
+      }
+      r.tafels.forEach(function(n){ if(/^\d+$/.test(n) && venueData[r.loc].tafels[n] !== undefined) nieuw[r.loc].set(Number(n), r.naam); });
+    });
+    alle.forEach(function(a){ if(a._kishPin && !gepind.has(a)){ a._kishPin = false; a.tafelPinned = false; } });
+    /* In de lijst met dichte tafels zetten, zodat alles in de PA Manager er vanzelf rekening mee houdt.
+       Tafels die je zelf al dicht had gezet blijven dicht, ook als KISH ze later vrijgeeft. */
+    var veranderd = false;
+    Object.keys(venueData).forEach(function(z){
+      var oud = doorKish[z], nw = nieuw[z];
+      oud.forEach(function(naam, n){
+        if(nw.has(n)) return;
+        veranderd = true;
+        if(!zelfDicht[z].has(n)) blockedTafels[z].delete(n);
+        zelfDicht[z].delete(n);
+      });
+      nw.forEach(function(naam, n){
+        if(!oud.has(n)){ veranderd = true; if(blockedTafels[z].has(n)) zelfDicht[z].add(n); }
+        else if(oud.get(n) !== naam) veranderd = true;
+        blockedTafels[z].add(n);
+      });
+      doorKish[z] = nw;
+    });
+    return veranderd;
+  }
+
+  /* Reserveringen in de PA Manager die op een tafel staan die in KISH al bezet is */
+  function botsingen(){
+    var uit = [];
+    lijst().forEach(function(a){
+      if(!a.tafelNr || a._kishPin) return;
+      var z = a.zaal; if(!doorKish[z]) return;
+      String(a.tafelNr).split('+').forEach(function(n){ n = parseInt(n, 10); if(doorKish[z].has(n)) uit.push({ a: a, nr: n, zaal: z, wie: doorKish[z].get(n) }); });
+    });
+    return uit;
+  }
+
+  /* ---------- 3. Laten zien ---------- */
+  var balk = null, pil = null;
+  function maakBeeld(){
+    if(!pil){
+      pil = document.createElement('div'); pil.id = 'kvLive'; pil.hidden = true;
+      var nav = document.getElementById('navInner') || document.getElementById('topbar') || document.body;
+      nav.appendChild(pil);
+    }
+    if(!balk){
+      balk = document.createElement('div'); balk.id = 'kvLiveBalk'; balk.hidden = true; balk.setAttribute('role', 'status');
+      var top = document.getElementById('topbar');
+      if(top && top.parentNode) top.parentNode.insertBefore(balk, top.nextSibling); else document.body.insertBefore(balk, document.body.firstChild);
+    }
+  }
+  function aantalBezet(){ var n = 0; Object.keys(doorKish).forEach(function(z){ n += doorKish[z].size; }); return n; }
+  function toonPil(){
+    maakBeeld();
+    if(!brug){ pil.hidden = true; return; }
+    var n = aantalBezet();
+    pil.hidden = false;
+    pil.innerHTML = '<i></i><span>Live met KISH</span>' + (n ? '<b>' + n + (n === 1 ? ' tafel bezet' : ' tafels bezet') + '</b>' : '');
+    pil.title = 'De plattegrond en de bezette tafels komen rechtstreeks uit KISH en lopen vanzelf mee.';
+  }
+  var balkKlok = null;
+  function toonBalk(soort, html, knop, blijft){
+    maakBeeld();
+    clearTimeout(balkKlok);
+    try{
+      var top = document.getElementById('topbar'), rail = document.getElementById('pgRail');
+      var rr = rail ? rail.getBoundingClientRect() : null;
+      document.documentElement.style.setProperty('--kvKop', (top ? Math.round(top.getBoundingClientRect().bottom) : 60) + 'px');
+      document.documentElement.style.setProperty('--kvRail', (rr && rr.width && rr.width < 140 && rr.left < 4 ? Math.round(rr.right) : 0) + 'px');
+    }catch(e){}
+    balk.className = soort; balk.hidden = false;
+    balk.innerHTML = '<span class="kvLbTekst">' + html + '</span>';
+    if(knop){ var k = document.createElement('button'); k.type = 'button'; k.textContent = knop.tekst; k.onclick = knop.doe; balk.appendChild(k); }
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'kvLbSluit'; x.setAttribute('aria-label', 'Sluiten'); x.textContent = '×'; x.onclick = function(){ balk.hidden = true; }; balk.appendChild(x);
+    if(!blijft) balkKlok = setTimeout(function(){ if(balk.className === soort) balk.hidden = true; }, 9000);
+  }
+  function meldBotsingen(){
+    var b = botsingen();
+    if(!b.length){ if(balk && balk.className === 'kvLbFout') balk.hidden = true; return false; }
+    var regels = b.slice(0, 4).map(function(x){ return 'tafel <b>' + x.nr + '</b> (' + tekst(x.a.naam) + ') is in KISH al van ' + tekst(x.wie); });
+    toonBalk('kvLbFout', '<b>KISH is veranderd.</b> ' + regels.join(', ') + (b.length > 4 ? ' en nog ' + (b.length - 4) + ' meer' : '') + '.', { tekst: 'Opnieuw indelen', doe: herindelen }, true);
+    return true;
+  }
+  function herindelen(){
+    /* Handmatig gekozen tafels die nu botsen weer vrijgeven, anders blijven ze erop staan */
+    botsingen().forEach(function(x){ x.a.tafelPinned = false; });
+    try{ confirmLocations(false); }catch(e){ console.error('[LIVE]', e); }
+    if(!meldBotsingen()) toonBalk('kvLbGoed', 'Opnieuw ingedeeld. Er staat niemand meer op een tafel die in KISH al bezet is.');
+  }
+  function kleurRooster(){
+    var w = document.getElementById('tafelGrids'); if(!w) return;
+    w.querySelectorAll('.zaalMap').forEach(function(v){
+      var z = v.dataset.zaal, m = doorKish[z]; if(!m) return;
+      v.querySelectorAll('.mapTafel').forEach(function(t){
+        var nr = parseInt((t.querySelector('.mapNr') || t).textContent, 10), heeft = m.has(nr);
+        t.classList.toggle('kvKish', heeft);
+        if(heeft){ t.classList.add('tg-blocked'); t.title = 'Tafel ' + nr + ': in KISH al bezet door ' + m.get(nr); }
+      });
+    });
+    Object.keys(venueData).forEach(function(z){ try{ if(typeof werkTellingBij === 'function') werkTellingBij(z); }catch(e){} });
+  }
+  function tekenRoosterOpnieuw(){
+    var w = document.getElementById('tafelGrids');
+    if(!w || !w.querySelector('.zaal')) return;
+    try{ renderTafelGrids(); }catch(e){ console.error('[LIVE]', e); }
+  }
+
+  /* ---------- 4. Bijhouden ---------- */
+  var eersteKeer = true;
+  function ontvang(s){
+    laatste = s;
+    var w = neemZalenOver(s.zalen);
+    var v = verwerkBezetting(s);
+    if(w.length || v) tekenRoosterOpnieuw();
+    kleurRooster(); toonPil();
+    try{ if(typeof updateFreeTables === 'function' && document.getElementById('freeTablesInfo') && document.getElementById('freeTablesInfo').innerHTML) updateFreeTables(); }catch(e){}
+    if(w.length && !eersteKeer) toonBalk('kvLbInfo', '<b>Plattegrond bijgewerkt vanuit KISH.</b> ' + tekst(w.join('. ')) + '.');
+    eersteKeer = false;
+    meldBotsingen();
+  }
+  function ververs(){
+    if(!brug && !zoekBrug()) return false;
+    try{
+      var d = dag();
+      if(d !== gevolgdeDag){
+        if(stopVolgen) try{ stopVolgen(); }catch(e){}
+        gevolgdeDag = d; eersteKeer = eersteKeer && true;
+        stopVolgen = brug.volg(d, ontvang);       // roept meteen terug met de huidige stand
+      } else ontvang(brug.stand(d));
+      return true;
+    }catch(e){ console.error('[LIVE] KISH niet bereikbaar:', e); brug = null; toonPil(); return false; }
+  }
+
+  /* ---------- 5. Inhaken op de bestaande stappen, zonder ze te herschrijven ---------- */
+  function haak(naam, voor, na){
+    var oud = window[naam]; if(typeof oud !== 'function') return;
+    window[naam] = function(){
+      if(voor){ try{ if(voor.apply(this, arguments) === false) return; }catch(e){ console.error('[LIVE]', naam, e); } }
+      var r = oud.apply(this, arguments);
+      if(na){ try{ na.apply(this, arguments); }catch(e){ console.error('[LIVE]', naam, e); } }
+      return r;
+    };
+  }
+  haak('assignAllTafels', function(){ ververs(); });
+  haak('renderTafelGrids', null, function(){ kleurRooster(); });
+  haak('vulZaal', null, function(){ kleurRooster(); });
+  haak('renderResults', null, function(){ setTimeout(ververs, 0); });
+  haak('toggleBlockGrid', function(venue, nr){
+    if(doorKish[venue] && doorKish[venue].has(Number(nr))){
+      toonBalk('kvLbInfo', 'Tafel <b>' + Number(nr) + '</b> is in KISH al bezet door ' + tekst(doorKish[venue].get(Number(nr))) + '. Verplaats of verwijder die reservering in KISH om de tafel vrij te maken.');
+      return false;
+    }
+  });
+  haak('toggleAllTafels', null, function(venue, dicht){
+    if(!doorKish[venue]) return;
+    if(dicht) doorKish[venue].forEach(function(naam, n){ zelfDicht[venue].add(n); });
+    else { zelfDicht[venue].clear(); doorKish[venue].forEach(function(naam, n){ blockedTafels[venue].add(n); }); }
+    try{ renderTafelGrids(); }catch(e){}
+  });
+  haak('stuurNaarKish', function(){
+    if(!ververs()) return;                        // KISH niet bereikbaar: het versturen zelf meldt dat
+    if(botsingen().length){
+      meldBotsingen();
+      var m = document.getElementById('ctMelding');
+      if(m){ m.hidden = false; m.className = 'ctMelding fout'; m.textContent = 'Niet verstuurd: er staan gasten op een tafel die in KISH al bezet is. Kies bovenaan Opnieuw indelen.'; }
+      return false;
+    }
+  });
+
+  /* KISH kan er later bij komen (los tabblad), dus blijven kijken tot hij er is */
+  function start(){ if(ververs()) return; setTimeout(start, 1200); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
+  window.addEventListener('pagehide', function(){ if(stopVolgen) try{ stopVolgen(); }catch(e){} });
+  window.kvLive = { ververs: ververs, botsingen: botsingen, bezet: function(){ var o = {}; Object.keys(doorKish).forEach(function(z){ o[z] = Array.from(doorKish[z].keys()); }); return o; } };
+})();
+
+</script>
 </body>
 </html>
