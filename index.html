@@ -6437,7 +6437,7 @@ body *:not(.prop):not([class*="p-"]){background-image:none!important}
 button,.btn-primary,.loc-btn,.zaalTab,.mapTafel{transition:background-color .14s ease,border-color .14s ease,color .14s ease,filter .14s ease,transform .09s ease!important}
 .btn-primary,.pgVolgende,#pgVoet .pgVolgende{background:#2563EB!important;border:0!important;color:#fff!important;font-weight:700!important}
 .btn-primary:hover,.pgVolgende:hover{filter:brightness(1.14)!important;transform:none!important}
-.btn-primary:active,.pgVolgende:active,button:active{transform:scale(.97)!important}
+.btn-primary:active,.pgVolgende:active,button:active{scale:.97}
 #pgVoet{background:#0B0C0F!important;border-top:1px solid #23252C!important}
 #pgVoet button:not(.pgVolgende){background:#1C1E25!important;border:0!important;color:#C9CED8!important}
 /* zijbalk met stappen */
@@ -6530,6 +6530,166 @@ table th{background:#15161B!important;color:#8A909C!important}
 #navLogo .brandIcon{width:34px!important;height:34px!important;min-width:34px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:#2563EB!important;color:#fff!important;padding:0!important}
 #navLogo .brandIcon svg{display:none!important}
 #navLogo .brandIcon::before{content:'K';font:800 20px/1 Inter,-apple-system,sans-serif;color:#fff;letter-spacing:0}
+/* startscherm: geen lichte lijnen, rustige knoppen */
+#topbar{border-bottom:1px solid #1C1E24!important}
+.onthaal{background:#0B0C0F!important;border:0!important;outline:0!important}
+.onthaal::before,.onthaal::after{display:none!important}
+.onthaalBinnen{padding:56px 24px 40px!important}
+.wieKop{font-size:20px!important;font-weight:700!important;letter-spacing:-.01em!important;text-transform:none!important;color:#E8EDF5!important;margin-bottom:20px!important}
+.wieRij{gap:8px!important;justify-content:center!important}
+.wieK{background:#15161B!important;border:0!important;color:#E8EDF5!important;font-size:15.5px!important;font-weight:600!important;min-width:112px!important;height:46px!important;padding:0 20px!important}
+.wieK:hover{background:#2563EB!important;color:#fff!important}
+.wieK:active{scale:.96}
+#jarvisText{color:#A4AAB6!important}
+.step,.step-header,.step-body,.container>*{border-color:#1C1E24!important}
+.step-header{background:transparent!important}
+hr{border-color:#1C1E24!important}
+/* begroeting en inlezen */
+#jarvisText{text-align:center!important;line-height:1.6!important}
+#jarvisText .jarvis-line:first-child span{color:#E8EDF5!important;font-size:24px!important;font-weight:700!important;letter-spacing:-.02em!important}
+#jarvisText .jarvis-line{font-size:14px!important;color:#8A909C!important}
+#jarvisText .jarvis-line strong,#jarvisText .jarvis-line b{color:#E8EDF5!important;font-weight:600!important}
+.onthaal:has(#jarvisText:not([style*="none"])) .onthaalBinnen{padding:40px 24px 14px!important}
+#step1{border:0!important;background:transparent!important;max-width:880px!important;margin-left:auto!important;margin-right:auto!important}
+#step1 .step-header{border:0!important;padding:18px 0 10px!important}
+#step1 .step-title{font-size:11px!important;font-weight:600!important;letter-spacing:.09em!important;text-transform:uppercase!important;color:#7E828E!important;text-align:center!important}
+#step1 .step-body{padding:0 0 24px!important;border:0!important}
+.dz-grid{gap:10px!important}
+.dropzone{background:#15161B!important;border:1px solid transparent!important;padding:30px 22px!important;cursor:pointer;transition:background-color .14s ease,border-color .14s ease,transform .09s ease!important}
+.dropzone:hover{background:#1B1D24!important;border-color:#2563EB!important}
+.dropzone:active{scale:.99}
+.dropzone.dragover,.dropzone.drag,.dropzone.over{background:rgba(37,99,235,.14)!important;border:1px dashed #2563EB!important}
+.dropzone>div:first-child{width:46px!important;height:46px!important;background:#2563EB!important;margin-bottom:14px!important}
+.dropzone>div:first-child svg{color:#fff!important;stroke:#fff!important}
+#dropzoneHtm>div:first-child{background:#1C1E25!important}
+#dropzoneHtm>div:first-child svg{color:#A4AAB6!important;stroke:#A4AAB6!important}
+.dropzone>div:nth-child(2){font-size:16px!important;font-weight:700!important;letter-spacing:-.01em!important;color:#E8EDF5!important}
+.dropzone>div:nth-child(3){font-size:13px!important;color:#8A909C!important}
+#dropzoneHtm>div:nth-child(2)::after{content:'Optioneel';margin-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#A4AAB6;background:#1C1E25;padding:2px 7px;border-radius:3px;vertical-align:middle}
+#excelBadge,#htmBadge{background:#047857!important;color:#fff!important;font-size:11.5px!important;padding:3px 9px!important}
+/* lijn onder de kop en onder de vakken, even breed als de vakken */
+#step1 .step-header{border-bottom:1px solid #2A2E37!important;padding:18px 0 12px!important;margin-bottom:14px!important}
+#step1 .step-body{border-bottom:1px solid #2A2E37!important;padding:0 0 14px!important}
+/* tellers: alles op een rij, zoals in KISH */
+#summaryStats{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;gap:6px 30px!important;padding:6px 0 10px!important}
+#summaryStats>div{display:contents!important}
+#summaryStats>div>div{padding:0!important;min-width:0!important}
+#freeTablesInfo>div{justify-content:center!important}
+/* reserveringen: zelfde opbouw als de lijst in KISH */
+.resKaart,.resKaart.status-ok,.resKaart.status-warn,.resKaart.status-err{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:14px!important;padding:5px 12px 5px 5px!important;border:0!important;min-height:50px!important}
+.resKaart.status-warn{box-shadow:inset -3px 0 0 #EAB308!important}
+.resKaart.status-err{box-shadow:inset -3px 0 0 #E11D48!important}
+.resKaart .rTafel{order:1!important;flex:0 0 104px!important;width:104px!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:5px 4px!important;min-height:40px!important;margin:0!important}
+.resKaart .rTafel b{font-size:16px!important;line-height:1.1!important}
+.resKaart .rTafel small{font-size:9.5px!important;line-height:1.2!important;color:rgba(255,255,255,.8)!important}
+.resKaart .rNaam{order:2!important;flex:0 0 26%!important;width:26%!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.resKaart .rPax{order:3!important;flex:0 0 54px!important;min-width:54px!important}
+.resKaart .rMid{order:4!important;flex:1 1 0!important;min-width:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;gap:4px 12px!important}
+.resKaart .rTags{display:inline-flex!important;gap:6px!important;flex:0 0 auto!important}
+.resKaart .rDrank{background:#0B0C0F!important;color:#D5D9E2!important;padding:4px 10px!important;font-size:13px!important;font-weight:500!important;line-height:1.4!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;flex:0 1 auto!important;min-width:0!important;max-width:100%!important}
+.resKaart .rTijd{order:5!important;flex:0 0 auto!important;margin-left:auto!important;font-size:14px!important;color:#A4AAB6!important}
+@media (max-width:700px){
+.resKaart{flex-wrap:wrap!important;gap:6px 10px!important;padding:6px 10px 7px 6px!important}
+.resKaart .rTafel{flex:0 0 auto!important;width:auto!important;padding:5px 10px!important}
+.resKaart .rNaam{flex:1 1 0!important;width:auto!important}
+.resKaart .rPax{flex:0 0 auto!important;min-width:0!important}
+.resKaart .rMid{flex:1 1 100%!important;order:6!important}
+.resKaart .rTijd{order:4!important;margin-left:0!important}
+}
+@media (max-width:700px){
+.resKaart .rNaam{order:2!important;flex:1 1 120px!important;width:auto!important;min-width:100px!important}
+.resKaart .rPax{order:3!important}
+.resKaart .rTijd{order:4!important;margin-left:0!important}
+.resKaart .rMid{order:6!important;flex:1 1 100%!important}
+}
+@media (max-width:700px){
+article.resKaart,article.resKaart.status-ok,article.resKaart.status-warn,article.resKaart.status-err{flex-wrap:wrap!important;gap:6px 10px!important;padding:6px 10px 7px 6px!important}
+article.resKaart .rTafel{flex:0 0 auto!important;width:auto!important;padding:5px 10px!important}
+}
+/* tellers: totalen links, aantallen per label rechts */
+#summaryStats{justify-content:flex-start!important;gap:6px 30px!important}
+#summaryStats>div:first-child>div:last-child{margin-right:auto!important}
+#summaryStats>div>div{align-items:flex-start!important}
+#summaryStats>div:not(:first-child)>div{align-items:flex-end!important}
+#freeTablesInfo>div{justify-content:flex-start!important}
+@media (max-width:700px){#summaryStats>div:first-child>div:last-child{margin-right:0!important}#summaryStats{gap:8px 22px!important}#summaryStats>div:not(:first-child)>div{align-items:flex-start!important}}
+/* getal precies midden onder zijn kopje */
+#summaryStats>div>div,#summaryStats>div:not(:first-child)>div{align-items:center!important;text-align:center!important}
+#summaryStats .stat-value,#summaryStats .stat-label{text-align:center!important;width:100%!important}
+/* tafels op de plattegrond: indrukken zonder dat de tafel van zijn plek schuift */
+.mapTafel,.mapTafel:hover,.mapTafel:active{transform:translate(-50%,-50%)!important}
+.mapTafel{transition:background-color .14s ease,border-color .14s ease,color .14s ease,scale .12s ease!important}
+.mapTafel:hover{scale:1.08}
+.mapTafel:active{scale:.94}
+.resKaart .rTafel{overflow:hidden!important}
+.resKaart .rTafel b{white-space:nowrap!important;max-width:100%!important}
+.resKaart .rTafel b.kvKort{font-size:13.5px!important}
+/* ===== Hapjeslijst: links het totaal voor de keuken, rechts de opbouw per arrangement ===== */
+#stepHapjes .step-body{max-width:980px!important;margin:0 auto!important;padding-top:6px!important}
+#hapjesContent>div{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:36px!important;background:transparent!important;padding:0!important;margin:0 0 28px!important;border:0!important}
+#hapjesContent>div>div:first-child{grid-column:1/-1!important;font-size:17px!important;font-weight:700!important;letter-spacing:-.01em!important;color:#E8EDF5!important;margin:0 0 12px!important;padding:0 0 10px!important;border-bottom:1px solid #2A2E37!important}
+/* totaal: laatste blok, komt links te staan */
+#hapjesContent>div>div:last-child:not(:first-child){grid-column:1!important;grid-row:2/span 30!important;border:0!important;padding:0!important;margin:0!important;align-self:start!important;background:#15161B!important}
+#hapjesContent>div>div:last-child:not(:first-child)>div:first-child{font-size:10.5px!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:#7E828E!important;padding:11px 14px 9px!important;margin:0!important;border-bottom:1px solid #23252C!important}
+#hapjesContent>div>div:last-child:not(:first-child)>div:not(:first-child){font-size:15px!important;font-weight:600!important;color:#E8EDF5!important;padding:0 14px!important;min-height:38px!important;align-items:center!important;border-bottom:1px solid #1F2229!important}
+#hapjesContent>div>div:last-child:not(:first-child)>div:last-child{border-bottom:0!important}
+#hapjesContent>div>div:last-child:not(:first-child) strong{font-family:inherit!important;font-size:16px!important;font-weight:700!important;font-variant-numeric:tabular-nums;color:#fff!important;background:#2563EB!important;min-width:46px!important;text-align:center!important;padding:3px 8px!important}
+/* opbouw per arrangement: rechts */
+#hapjesContent>div>div:not(:first-child):not(:last-child){grid-column:2!important;margin:0 0 14px!important;padding:0!important}
+#hapjesContent>div>div:not(:first-child):not(:last-child)>div:first-child{font-size:12.5px!important;font-weight:700!important;color:#E8EDF5!important;margin:0 0 4px!important;padding:0 0 5px!important;border-bottom:1px solid #1F2229!important}
+#hapjesContent>div>div:not(:first-child):not(:last-child)>div:not(:first-child){font-size:13px!important;color:#8A909C!important;padding:2px 0!important;display:flex!important;justify-content:space-between!important;gap:12px!important}
+#hapjesContent>div>div:not(:first-child):not(:last-child) strong{color:#C9CED8!important;font-weight:600!important;font-variant-numeric:tabular-nums}
+#stepHapjes .step-body>.btn-primary,#stepHapjes .step-body>button{width:auto!important;display:inline-flex!important;align-items:center!important;height:40px!important;padding:0 18px!important;font-size:14px!important}
+@media (max-width:700px){
+#hapjesContent>div{grid-template-columns:minmax(0,1fr)!important}
+#hapjesContent>div>div:last-child:not(:first-child){grid-row:2!important;margin-bottom:16px!important}
+#hapjesContent>div>div:not(:first-child):not(:last-child){grid-column:1!important}
+}
+/* hapjeslijst afdrukken */
+#kvPrintKnop{margin-left:8px!important;background:#1C1E25!important;border:0!important;color:#E8EDF5!important;font-weight:600!important;cursor:pointer}
+#kvPrintKnop:hover{background:#262A33!important}
+#kvPrint{position:fixed;left:-99999px;top:0;width:703px;background:#fff;color:#000;font:12px/1.35 Arial,Helvetica,sans-serif}
+#kvPrint *{border-radius:0!important;color:#000!important;background:transparent}
+#kvPrint .kpKop{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;padding-bottom:5px;margin-bottom:10px}
+#kvPrint .kpKop b{font-size:20px}
+#kvPrint .kpKop span{font-size:12px}
+#kvPrint .kpZaal{margin-bottom:12px;break-inside:avoid}
+#kvPrint h2{font-size:15px;margin:0 0 5px;padding:0 0 3px;border-bottom:1px solid #000}
+#kvPrint .kpTwee{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;align-items:start}
+#kvPrint table{width:100%;border-collapse:collapse;font-size:13px}
+#kvPrint th{text-align:left;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:0 0 3px;height:auto!important;border-bottom:1px solid #000!important}
+#kvPrint td{padding:3px 0!important;height:auto!important;border-bottom:1px solid #bbb!important;font-weight:700}
+#kvPrint td.n{text-align:right;font-size:14px;width:60px}
+#kvPrint .kpOpbouw{columns:1}
+#kvPrint .kpGroep{margin-bottom:7px;break-inside:avoid}
+#kvPrint h3{font-size:11.5px;margin:0 0 2px;padding-bottom:2px;border-bottom:1px solid #bbb}
+#kvPrint p{display:flex;justify-content:space-between;margin:0;font-size:11px;line-height:1.4}
+#kvPrint p b{font-weight:700}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+html,body,body.kvPrintHap{background:#fff!important;padding:0!important;margin:0!important;overflow:visible!important;height:auto!important}
+body.kvPrintHap>*:not(#kvPrint){display:none!important}
+body.kvPrintHap #kvPrint{position:static!important;left:auto!important;display:block!important}
+}
+/* het blok met de knoppen onder de hapjeslijst is geen zaal */
+#hapjesContent>div:has(button){display:flex!important;flex-wrap:wrap!important;gap:8px!important;grid-template-columns:none!important;margin:0 0 20px!important}
+#hapjesContent>div:has(button)>*{grid-column:auto!important;grid-row:auto!important;border:0!important;margin:0!important;padding:0!important;background:transparent!important;font-size:0!important;min-height:0!important}
+#hapjesContent>div:has(button) button{font-size:14px!important;width:auto!important;height:40px!important;padding:0 18px!important;margin:0!important;display:inline-flex!important;align-items:center!important}
+#hapjesContent>div:has(button) #kvPrintKnop{background:#1C1E25!important}
+#stepHapjes button[onclick*="copyHapjes"]{flex:0 0 auto!important;width:auto!important;background:#2563EB!important;color:#fff!important;border:0!important;font-weight:700!important;justify-content:center!important}
+#stepHapjes #kvPrintKnop{flex:0 0 auto!important;margin-left:0!important}
+/* grafiek gasten per dag */
+#weekOverview .kvGraf{background:#15161B!important;border:0!important;padding:12px 14px 10px!important;overflow:hidden!important}
+#weekOverview .kvGraf>div:first-child{font-size:10.5px!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:#7E828E!important;margin-bottom:8px!important}
+#weekOverview .kvGrafRij{display:flex!important;align-items:flex-end!important;gap:3px!important;height:auto!important;overflow-x:auto!important;overflow-y:hidden!important;padding-bottom:6px!important;scrollbar-width:thin;scrollbar-color:#3A404C transparent}
+#weekOverview .kvGrafKol{flex:1 0 24px!important;min-width:24px!important;max-width:56px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:3px!important}
+#weekOverview .kvGrafKol>div:first-child{font-size:10px!important;font-weight:700!important;color:#E8EDF5!important;font-variant-numeric:tabular-nums;line-height:1!important}
+#weekOverview .kvGrafBalk{width:100%!important;min-height:3px!important;border-radius:2px 2px 0 0!important;transition:height .3s cubic-bezier(.2,.7,.2,1)!important}
+#weekOverview .kvGrafDag{display:flex!important;flex-direction:column!important;align-items:center!important;font-size:9px!important;line-height:1.15!important;color:#7E828E!important;white-space:nowrap!important}
+#weekOverview .kvGrafDag b{font-weight:600!important;color:#A4AAB6!important;font-size:9.5px!important}
+/* maandknoppen en dagkiezer bij een Excel met meerdere dagen */
+.month-btn{background:#1C1E25!important;border:0!important;color:#C9CED8!important;height:34px!important;padding:0 14px!important;font-size:13px!important;font-weight:600!important}
+.month-btn.active{background:#2563EB!important;color:#fff!important}
 
 </style>
 <script id="kvKishLive">
@@ -6808,6 +6968,124 @@ table th{background:#15161B!important;color:#8A909C!important}
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
   window.addEventListener('pagehide', function(){ if(stopVolgen) try{ stopVolgen(); }catch(e){} });
   window.kvLive = { ververs: ververs, botsingen: botsingen, bezet: function(){ var o = {}; Object.keys(doorKish).forEach(function(z){ o[z] = Array.from(doorKish[z].keys()); }); return o; } };
+})();
+
+/* Tellers per arrangement krijgen de kleur van hun label */
+(function(){
+  var KLEUR = { 'luxe': '#EAB308', 'normaal': '#F28B82', 'koffie arrangement': '#C8946A', 'koffie': '#C8946A', 'kind': '#A78BFA', 'combi': '#2EC08A', 'na borrel': '#B8E022', 'seta': '#FF6B81' };
+  function kleur(){
+    var s = document.getElementById('summaryStats'); if(!s) return;
+    s.querySelectorAll('.stat-label').forEach(function(l){
+      var k = KLEUR[l.textContent.trim().toLowerCase()]; if(!k) return;
+      l.style.setProperty('color', k, 'important');
+      var v = l.parentElement && l.parentElement.querySelector('.stat-value'); if(v) v.style.setProperty('color', k, 'important');
+    });
+  }
+  var s = document.getElementById('summaryStats');
+  if(s){ new MutationObserver(kleur).observe(s, { childList: true, subtree: true }); kleur(); }
+})();
+
+/* Drie of meer tafels in het tafelblok: kort als "207 t/m 209", net als in KISH */
+(function(){
+  var t = document.getElementById('resTable'); if(!t) return;
+  function kort(){
+    t.querySelectorAll('.rTafel b:not([data-kv])').forEach(function(b){
+      b.dataset.kv = '1';
+      var nrs = b.textContent.trim().split('+').map(function(x){ return x.trim(); }).filter(Boolean);
+      if(nrs.length < 3 || nrs.some(function(x){ return !/^\d+$/.test(x); })) return;
+      var g = nrs.map(Number).sort(function(a, c){ return a - c; });
+      b.parentElement.title = 'Tafels ' + nrs.join(', ') + '. Klik om een andere tafel te kiezen';
+      b.textContent = g[0] + ' t/m ' + g[g.length - 1];
+      b.classList.add('kvKort');
+    });
+  }
+  new MutationObserver(kort).observe(t, { childList: true, subtree: true }); kort();
+})();
+
+/* Hapjeslijst: kopje per arrangement in de labelkleur, en "Totaal voor de keuken" als kop */
+(function(){
+  var h = document.getElementById('hapjesContent'); if(!h) return;
+  var KLEUR = { 'luxe': '#EAB308', 'normaal': '#F28B82', 'koffie arrangement': '#C8946A', 'koffie': '#C8946A', 'kind': '#A78BFA', 'combi': '#2EC08A', 'na borrel': '#B8E022' };
+  function werk(){
+    h.querySelectorAll(':scope > div').forEach(function(z){
+      var k = z.children; if(k.length < 2 || z.querySelector('button')) return;
+      for(var i = 1; i < k.length - 1; i++){ var kop = k[i].firstElementChild; if(!kop || kop.dataset.kv) continue; kop.dataset.kv = '1'; for(var r = 1; r < k[i].children.length; r++){ var tn = k[i].children[r].firstChild; if(tn && tn.nodeType === 3) tn.nodeValue = tn.nodeValue.replace(/\s*=\s*$/, '').replace(' \u2014 ', '  \u00b7  '); } var n = kop.textContent.split('—')[0].trim().toLowerCase(); if(KLEUR[n]) kop.style.setProperty('color', KLEUR[n], 'important'); }
+      var t = k[k.length - 1].firstElementChild; if(t && !t.dataset.kv && /^Subtotaal/.test(t.textContent)){ t.dataset.kv = '1'; t.textContent = 'Totaal voor de keuken'; }
+    });
+  }
+  new MutationObserver(werk).observe(h, { childList: true, subtree: true }); werk();
+})();
+
+/* Hapjeslijst afdrukken: altijd op één A4, met dezelfde inhoud (totaal per zaal en de opbouw per arrangement) */
+(function(){
+  var h = document.getElementById('hapjesContent'); if(!h) return;
+  function t(s){ return String(s == null ? '' : s).replace(/[&<>]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function bouw(){
+    var oud = document.getElementById('kvPrint'); if(oud) oud.remove();
+    var p = document.createElement('div'); p.id = 'kvPrint';
+    var gasten = 0; try{ gasten = allReservations.reduce(function(s, r){ return s + r.aantalPersonen; }, 0); }catch(e){}
+    var info = []; try{ if(window._selectedDate) info.push(String(window._selectedDate).split(' ')[0]); if(pdfStartTime) info.push('aanvang ' + pdfStartTime); }catch(e){}
+    if(gasten) info.push(gasten + ' gasten');
+    var html = '<div class="kpKop"><b>Hapjeslijst</b><span>' + t(info.join('  ·  ')) + '</span></div>';
+    h.querySelectorAll(':scope > div').forEach(function(z){
+      var k = z.children; if(k.length < 2 || z.querySelector('button')) return;
+      html += '<div class="kpZaal"><h2>' + t(k[0].textContent.trim()) + '</h2><div class="kpTwee"><table>';
+      var tot = k[k.length - 1].children;
+      html += '<tr><th colspan="2">Totaal voor de keuken</th></tr>';
+      for(var i = 1; i < tot.length; i++){ var sp = tot[i].querySelector('span'), st = tot[i].querySelector('strong'); html += '<tr><td>' + t(sp ? sp.textContent : '') + '</td><td class="n">' + t(st ? st.textContent : '') + '</td></tr>'; }
+      html += '</table><div class="kpOpbouw">';
+      for(var g = 1; g < k.length - 1; g++){
+        var r = k[g].children; html += '<div class="kpGroep"><h3>' + t(r[0].textContent.trim()) + '</h3>';
+        for(var q = 1; q < r.length; q++){ var s2 = r[q].querySelector('strong'); var naam = r[q].firstChild && r[q].firstChild.nodeType === 3 ? r[q].firstChild.nodeValue.trim() : ''; html += '<p><span>' + t(naam) + '</span><b>' + t(s2 ? s2.textContent : '') + '</b></p>'; }
+        html += '</div>';
+      }
+      html += '</div></div></div>';
+    });
+    p.innerHTML = html;
+    document.body.appendChild(p);
+    /* Passend maken: A4 staand min de marges is ongeveer 1030 beeldpunten hoog bij 703 breed */
+    p.style.zoom = '1';
+    var hoog = p.scrollHeight, max = 1000;
+    var z = hoog > max ? Math.max(0.35, max / hoog) : 1;
+    p.style.zoom = String(z);
+    p.dataset.zoom = z.toFixed(3); p.dataset.hoog = String(hoog);
+    return p;
+  }
+  function druk(){
+    if(!h.children.length) return;
+    bouw();
+    document.body.classList.add('kvPrintHap');
+    var klaar = function(){ document.body.classList.remove('kvPrintHap'); window.removeEventListener('afterprint', klaar); };
+    window.addEventListener('afterprint', klaar);
+    setTimeout(function(){ try{ window.print(); }catch(e){ klaar(); } }, 60);
+  }
+  window.kvPrintHapjes = druk; window.kvPrintHapjesBouw = bouw;
+  function knop(){
+    if(document.getElementById('kvPrintKnop')) return;
+    var kop = [].slice.call(document.querySelectorAll('#stepHapjes button')).find(function(b){ return /kopi/i.test(b.textContent); });
+    if(!kop) return;
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'kvPrintKnop'; b.textContent = 'Afdrukken op A4'; b.onclick = druk;
+    kop.parentNode.insertBefore(b, kop.nextSibling);
+  }
+  new MutationObserver(knop).observe(h, { childList: true }); knop();
+})();
+
+/* Grafiek "Aantal gasten per dag": balken krijgen echte hoogte en veel dagen schuiven opzij in plaats van buiten het vak te lopen */
+(function(){
+  var wo = document.getElementById('weekOverview'); if(!wo) return;
+  function werk(){
+    var vak = wo.firstElementChild; if(!vak || vak.dataset.kv) return; vak.dataset.kv = '1';
+    vak.classList.add('kvGraf');
+    var rij = vak.children[1]; if(!rij) return; rij.classList.add('kvGrafRij');
+    [].forEach.call(rij.children, function(k){
+      k.classList.add('kvGrafKol');
+      var b = k.children[1], l = k.children[2]; if(!b) return;
+      var pct = parseFloat(b.style.height) || 8;
+      b.style.height = Math.max(3, Math.round(pct * 0.46)) + 'px'; b.classList.add('kvGrafBalk');
+      if(l){ var d = l.textContent.trim().split(' '); l.innerHTML = '<span>' + (d[0] || '') + '</span><b>' + (d[1] || '') + '</b>'; l.classList.add('kvGrafDag'); }
+    });
+  }
+  new MutationObserver(werk).observe(wo, { childList: true }); werk();
 })();
 
 </script>
