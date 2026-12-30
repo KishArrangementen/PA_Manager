@@ -2579,7 +2579,7 @@
           // Skip lege rijen en pivot-headers
           // Exact match voor maanden/jaartal/totaal-labels (om namen als "May Maes" / "Maya" / "August..." niet te skippen)
           // Prefix match voor pivot-metadata die altijd zo begint
-          if (!cellA || cellA.match(/^(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|2026|Arrangementen|Rijlabels|Grand Total|Eindtotaal)$|(?:Week|Q\d|IsTodayPlus|performancedate|productionname|articletypename|sourcelocation|sourceproduction))/i)) continue;
+          if (!cellA || cellA.match(/^(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|(?:19|20)\d\d|Arrangementen|Rijlabels|Grand Total|Eindtotaal)$|(?:Week|Q\d|IsTodayPlus|performancedate|productionname|articletypename|sourcelocation|sourceproduction))/i)) continue;
 
           // Arrangement header
           const arrMatch = cellA.match(/(?:_N\/A:\s*|^\d+:\s*)(.*)/i);
@@ -2679,6 +2679,13 @@
             lastName = cellA; expectCount = true; continue;
           }
 
+          // [kvJaartotaal 30-12-2026] Een regel met alleen een jaartal en een getal is het totaal van dat jaar,
+          // geen ordernummer. Eerder kwamen daardoor 1096 gasten bij de laatste voorstelling terecht.
+          // Terugdraaien: deze vier regels weghalen.
+          if (cellA.match(/^(?:19|20)\d\d$/) && (parseInt(cellB) || 0) >= 50) {
+            console.warn('[XLSX] Jaartotaal ' + cellA + ' (' + cellB + ') overgeslagen');
+            currentDate = null; currentArrangement = null; expectCount = false; continue;
+          }
           if (expectCount && cellB !== '' && cellB !== null && cellB !== undefined) {
             const count = parseInt(cellB) || 0;
             // Een naam kan meerdere orderregels hebben, soms met 0 erbij.
@@ -2742,6 +2749,7 @@
             const dm = cA.match(/^(\d{1,2}-\d{1,2}-\d{4})\s*(\d{1,2}:\d{2})?/);
             if (dm) { if (dm[1]==='1-1-1900'){oKey=null;continue;} const t=dm[2]||'19:30'; oKey=dm[1]+' '+t; if(!otherDates[oKey])otherDates[oKey]={date:dm[1],time:t,entries:[]}; continue; }
             if (cA.match(/^\d+$/) && (cB===''||cB===null||cB===undefined)) { oLastOrder = cA; continue; }
+            if (cA.match(/^(?:19|20)\d\d$/)) { oKey = null; continue; }   // [kvJaartotaal] jaartal of jaartotaal, geen gast
             if (oArr && oKey && cA && cB !== '' && cB !== null && cB !== undefined) {
               const cnt = parseInt(cB) || 0;
               if (cnt > 0) { const lbl = parseKortingniveau(oArr); otherDates[oKey].entries.push({naam:cA,label:lbl,origNaam:cA,order:oLastOrder}); }
@@ -2760,6 +2768,7 @@
             const am = cA.match(/(?:_N\/A:\s*|^\d+:\s*)(.*)/i);
             if (am && (cB===''||cB===null||cB===undefined) && cA.toLowerCase().match(/arrangement|kids|koffie|borrel|luxe|pauze|reseat/i)) { oArr=am[1].trim(); expCnt=false; continue; }
             if (oArr && cA && !cA.match(/^\d+$/) && (cB===''||cB===null||cB===undefined)) { oName=cA; expCnt=true; continue; }
+            if (cA.match(/^(?:19|20)\d\d$/) && (parseInt(cB)||0) >= 50) { oDate=null; oArr=null; expCnt=false; continue; }   // [kvJaartotaal] jaartotaal, geen order
             if (expCnt && cB!==''&&cB!==null&&cB!==undefined) {
               const cnt=parseInt(cB)||0;
               if(cnt>0){
